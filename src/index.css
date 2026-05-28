@@ -1,0 +1,111 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Outfit', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --neon-cyan: #06b6d4;
+  --neon-emerald: #10b981;
+  --neon-red: #ef4444;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(9, 9, 11, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(6, 182, 212, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(6, 182, 212, 0.6);
+}
+
+/* Blinking Neon Pulse for Low Stock */
+@keyframes neon-pulse {
+  0%, 100% {
+    box-shadow: 0 0 4px rgba(239, 68, 68, 0.2), inset 0 0 4px rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.6), inset 0 0 6px rgba(239, 68, 68, 0.3);
+    border-color: rgba(239, 68, 68, 0.8);
+  }
+}
+
+.animate-neon-pulse {
+  animation: neon-pulse 2s infinite;
+}
+
+/* Glassmorphism custom classes */
+.glass-panel {
+  background: rgba(24, 24, 27, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(9, 9, 11, 0.08);
+}
+
+.print-ticket-container,
+.print-corte-container {
+  display: none;
+}
+
+/* Print thermal ticket styles */
+@media print {
+  .print-ticket-container,
+  .print-corte-container {
+    display: block !important;
+  }
+  /* Hide standard screen interface */
+  body * {
+    visibility: hidden;
+  }
+  
+  /* Show only the receipt container and force pure black & white */
+  .print-ticket-container, .print-ticket-container *,
+  .print-corte-container, .print-corte-container * {
+    visibility: visible;
+  }
+  
+  .print-ticket-container,
+  .print-corte-container {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 80mm;
+    padding: 2mm;
+    background: white !important;
+    color: black !important;
+    font-family: 'Share Tech Mono', monospace !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+
+  .print-ticket-container button,
+  .print-ticket-container .no-print,
+  .print-corte-container button,
+  .print-corte-container .no-print {
+    display: none !important;
+  }
+
+  /* Force printer margins and page sizing */
+  @page {
+    size: 80mm auto;
+    margin: 0;
+  }
+}
